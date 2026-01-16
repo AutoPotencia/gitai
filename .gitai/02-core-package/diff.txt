@@ -1,0 +1,8 @@
+diff --git a/gitai/__init__.py b/gitai/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/gitai/__init__.py
+@@ -0,0 +1,3 @@
++"""GitAI - Intelligent PR and commit organization tool."""
++
++__version__ = "0.1.0"

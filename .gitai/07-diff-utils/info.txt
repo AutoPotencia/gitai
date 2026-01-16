@@ -1,0 +1,19 @@
+Commit: feat: add diff parsing utilities
+
+Description:
+Implement utility functions for reading and parsing git diff files.
+
+Functions:
+- read_diff_from_file(file_path): Read diff content from a file path
+  - Supports path expansion (~ and environment variables)
+  - Returns None if file doesn't exist, isn't a file, or is empty
+  - Handles encoding with UTF-8
+  
+- parse_diff_into_hunks(diff): Split a git diff into individual hunks
+  - Identifies hunks by the @@ header pattern
+  - Each hunk includes its header line
+  - File headers before the first hunk are ignored
+  - Returns list of hunk strings for batch processing
+
+These utilities enable the application to process diff files in manageable
+chunks for LLM analysis.

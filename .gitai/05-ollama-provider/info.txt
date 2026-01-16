@@ -1,0 +1,15 @@
+Commit: feat: add Ollama LLM provider implementation
+
+Description:
+Implement the OllamaProvider class for local LLM inference using Ollama.
+
+Features:
+- Integration with langchain-ollama for ChatOllama client
+- Configurable base URL via OLLAMA_BASE_URL environment variable (default: localhost:11434)
+- Default model: llama3.2:3b
+- Lazy client initialization for efficient resource usage
+- Support for structured output parsing with optional parser parameter
+- Temperature set to 0 for deterministic responses
+
+This provider enables running GitAI with local LLM models through Ollama,
+making the tool usable without cloud API dependencies.

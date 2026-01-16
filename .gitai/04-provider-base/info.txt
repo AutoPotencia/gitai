@@ -1,0 +1,17 @@
+Commit: feat: add abstract LLM provider interface
+
+Description:
+Define the abstract base class for LLM providers, establishing a consistent
+interface for all provider implementations.
+
+Components:
+- AbstractProvider: Abstract base class with common initialization
+  - model_name: Name of the LLM model to use
+  - api_key: Optional API key for authentication
+- Abstract methods that subclasses must implement:
+  - get_client(): Returns the LLM client instance
+  - invoke(): Sends a prompt to the LLM and returns the response
+- Provider factory function to create providers by name
+
+This abstraction allows the application to work with different LLM providers
+(Ollama, Gemini, etc.) through a unified interface.

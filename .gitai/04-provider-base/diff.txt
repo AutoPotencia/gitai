@@ -1,0 +1,76 @@
+diff --git a/gitai/providers/__init__.py b/gitai/providers/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/gitai/providers/__init__.py
+@@ -0,0 +1,21 @@
++"""LLM providers."""
++
++from .base import AbstractProvider
++
++__all__ = [
++    'AbstractProvider',
++]
++
++PROVIDERS = {}
++
++def create_provider(
++    provider_name: str,
++    model_name: str = None,
++    **kwargs
++) -> AbstractProvider:
++    """Create a provider instance."""
++    if provider_name not in PROVIDERS:
++        raise ValueError(f"Provider {provider_name} not found")
++    provider_class = PROVIDERS[provider_name]
++    return provider_class(model_name=model_name, **kwargs)
+
+diff --git a/gitai/providers/base.py b/gitai/providers/base.py
+new file mode 100644
+--- /dev/null
++++ b/gitai/providers/base.py
+@@ -0,0 +1,45 @@
++"""Abstract base class for LLM providers."""
++
++from abc import ABC, abstractmethod
++from typing import Optional, Any
++
++
++class AbstractProvider(ABC):
++    """Abstract base class for LLM providers."""
++
++    def __init__(self, model_name: Optional[str] = None,
++                 api_key: Optional[str] = None, **kwargs):
++        """
++        Initialize provider.
++
++        Args:
++            model_name: Model name to use
++            api_key: API key for authentication
++            **kwargs: Additional provider-specific parameters
++        """
++        self.model_name = model_name
++        self.api_key = api_key
++
++    @abstractmethod
++    def get_client(self) -> Any:
++        """
++        Get the LLM client instance.
++
++        Returns:
++            LLM client instance
++        """
++        pass
++
++    @abstractmethod
++    def invoke(self, prompt: str, **kwargs) -> str:
++        """
++        Invoke the LLM with a prompt.
++
++        Args:
++            prompt: Prompt text
++            **kwargs: Additional parameters
++
++        Returns:
++            LLM response text
++        """
++        pass

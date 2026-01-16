@@ -1,0 +1,77 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,17 @@
++.gitai/
++__pycache__/
++*.pyc
++*.pyo
++*.pyd
++.Python
++*.so
++*.egg
++*.egg-info/
++dist/
++build/
++.venv/
++venv/
++env/
++*.patch
++.test.command.sh
++.env
+
+diff --git a/Pipfile b/Pipfile
+new file mode 100644
+--- /dev/null
++++ b/Pipfile
+@@ -0,0 +1,17 @@
++[[source]]
++url = "https://pypi.org/simple"
++verify_ssl = true
++name = "pypi"
++
++[packages]
++openai = ">=1.0.0"
++langchain-google-genai = ">=1.0.0"
++langchain-core = ">=0.1.0"
++pydantic = ">=2.0.0"
++langchain-ollama = "*"
++python-dotenv = "*"
++
++[dev-packages]
++
++[requires]
++python_version = "3.13"
+
+diff --git a/Pipfile.lock b/Pipfile.lock
+new file mode 100644
+--- /dev/null
++++ b/Pipfile.lock
+@@ -0,0 +1,1 @@
++{ ... auto-generated lock file with resolved dependencies ... }
+
+diff --git a/setup.py b/setup.py
+new file mode 100644
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,19 @@
++"""Setup configuration for GitAI."""
++
++from setuptools import setup, find_packages
++
++setup(
++    name="gitai",
++    version="0.1.0",
++    description="Intelligent PR and commit organization tool",
++    packages=find_packages(),
++    install_requires=[
++        "langchain-ollama",
++    ],
++    entry_points={
++        'console_scripts': [
++            'gitai=gitai.__main__:main',
++        ],
++    },
++    python_requires=">=3.8",
++)

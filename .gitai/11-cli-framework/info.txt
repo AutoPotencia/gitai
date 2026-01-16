@@ -1,0 +1,29 @@
+Commit: feat: add CLI framework and split command
+
+Description:
+Implement the command-line interface framework and the main split command.
+
+CLI Framework:
+- BaseCommand: Abstract base class defining command interface
+  - name and description attributes
+  - add_arguments() and execute() abstract methods
+- create_parser(): Creates argparse parser with subcommands
+  - Global --verbose flag for debug logging
+  - Dynamic subcommand registration
+
+Split Command:
+- Primary command for analyzing diffs and generating PR suggestions
+- Arguments:
+  - --diff-file, -f: Path to diff file (required)
+  - --user-description, -d: Optional context for PRs
+  - --model, -m: LLM model selection (default: llama3.2:3b)
+  - --provider, -p: LLM provider selection (default: ollama)
+- Workflow:
+  1. Read and parse diff file into hunks
+  2. Initialize selected LLM provider
+  3. Ingest changes batch by batch
+  4. Generate PR suggestions
+  5. Create .gitai/ directory with PR info files
+
+This command enables users to analyze their changes and receive
+intelligent PR organization suggestions.

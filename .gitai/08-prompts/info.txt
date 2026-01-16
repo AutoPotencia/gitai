@@ -1,0 +1,21 @@
+Commit: feat: add prompt templates for LLM interactions
+
+Description:
+Implement prompt templates that guide LLM behavior for PR organization.
+
+Components:
+- SYSTEM_PROMPT: Core instructions defining LLM behavior
+  - Rules for creating logical, coherent PRs
+  - Guidelines for splitting large changes
+  - Examples of good and bad PR organization
+  - JSON output format requirements
+
+- build_ingest_prompt(): Creates prompts for batch ingestion
+  - Instructs LLM to remember changes across batches
+  - Supports optional user description context
+
+- build_pr_question_prompt(): Creates prompts for PR generation
+  - Requests structured PR output (id, name, description)
+  - Includes format instructions from parser
+
+These prompts ensure consistent, high-quality PR suggestions from the LLM.

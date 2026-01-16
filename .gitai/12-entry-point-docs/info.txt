@@ -1,0 +1,22 @@
+Commit: docs: add main entry point and documentation
+
+Description:
+Complete the application with the main entry point and comprehensive documentation.
+
+Main Entry Point (__main__.py):
+- Loads environment variables from .env file using python-dotenv
+- Adds project root to Python path for module resolution
+- Creates argument parser with registered commands
+- Routes execution to appropriate command handler
+- Returns proper exit codes (0 for success, 1 for error)
+
+Documentation (README.md):
+- Project description: "Intelligent PR and commit organization tool"
+- Installation instructions (pip install -e . or manual dependency install)
+- Usage examples for the split command
+- Available CLI options with descriptions
+- Output directory structure explanation
+- Requirements: Python 3.8+, Ollama, langchain-ollama
+
+This commit makes GitAI a fully functional, installable CLI tool ready
+for production use.

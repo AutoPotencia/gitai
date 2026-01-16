@@ -1,0 +1,21 @@
+Commit: feat: add generate PRs use case
+
+Description:
+Implement the GeneratePRsUseCase for generating structured PR suggestions.
+
+Features:
+- Pydantic models for type-safe PR schema:
+  - PR: Single PR with id, name, and description fields
+  - PRList: Container for list of PRs
+- PydanticOutputParser for structured LLM output parsing
+- Conversation memory support for context-aware generation
+- Error handling with detailed logging
+
+Workflow:
+1. Creates format instructions from Pydantic schema
+2. Appends PR question to conversation memory
+3. Invokes LLM with parser for structured output
+4. Extracts PR dictionaries from parsed response
+
+This use case transforms the analyzed diff changes into actionable
+PR suggestions with consistent structure.

@@ -1,0 +1,13 @@
+Commit: feat: add logger utility with colored output
+
+Description:
+Implement a Logger class with colored terminal output support using ANSI codes.
+
+Features:
+- Colors class with ANSI color codes (RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN)
+- Logger class with configurable debug mode
+- Log levels: info (blue), success (green), warning (yellow), error (red), debug (cyan)
+- Debug messages only shown when debug mode is enabled
+- Error messages include stack trace and write to stderr
+
+This provides consistent, visually distinct logging throughout the application.

@@ -1,0 +1,16 @@
+Commit: feat: add Gemini LLM provider implementation
+
+Description:
+Implement the GeminiProvider class for Google's Gemini AI models.
+
+Features:
+- Integration with langchain-google-genai for ChatGoogleGenerativeAI client
+- API key authentication via GOOGLE_GEMINI_API_KEY environment variable
+- Default model: gemini-2.5-flash-lite
+- Lazy client initialization for efficient resource usage
+- Support for structured output parsing with optional parser parameter
+- Temperature set to 0 for deterministic responses
+- Clear error messages when API key is missing
+
+This provider enables using Google's Gemini models as an alternative to
+local Ollama models, offering cloud-based inference capabilities.

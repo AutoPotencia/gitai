@@ -1,0 +1,8 @@
+Commit: feat: add core package structure
+
+Description:
+Initialize the gitai Python package with the main __init__.py file.
+This establishes the package namespace and defines the initial version (0.1.0).
+
+The package docstring describes GitAI as an "Intelligent PR and commit
+organization tool", setting the foundation for all subsequent modules.

@@ -1,0 +1,20 @@
+Commit: feat: add ingest changes use case
+
+Description:
+Implement the IngestChangesUseCase for batch processing of diff hunks.
+
+Features:
+- Batch processing of diff hunks with configurable batch size
+- Builds conversation memory using langchain message types
+- Combines system prompt with user-specific ingest instructions
+- Progressive batch sending with context retention instructions
+- Messages include SystemMessage for initial context and HumanMessage for each batch
+
+Batch processing approach:
+- Hunks are grouped into batches (default: 5 hunks per batch)
+- Each batch is formatted as a diff code block
+- Intermediate batches instruct LLM to remember changes
+- Final batch indicates all changes have been sent
+
+This use case enables processing large diffs by breaking them into
+manageable chunks while maintaining context across batches.
